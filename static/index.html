@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波森待辦</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>波森待辦事項提醒系統</h1>
+  <div id="mail-status" class="small"></div>
+</header>
+
+<main>
+  <!-- 新增：AI 解析一句話，或手動加空白列；確認、修改後一次新增 -->
+  <section class="card">
+    <h2>新增待辦</h2>
+    <textarea id="nl-text" rows="2"
+              placeholder="用人類語言打字，例如：小王週五下午三點前交報價單，小李明天聯絡廠商確認交期"></textarea>
+    <div class="row">
+      <label>「我」是 <select id="nl-sender"></select></label>
+      <button id="nl-parse" class="primary">AI 解析</button>
+      <button id="add-blank">＋ 手動新增一列</button>
+      <span id="nl-status" class="muted"></span>
+    </div>
+    <div id="draft-list"></div>
+    <div class="row" id="draft-actions" hidden>
+      <button id="draft-save" class="primary">全部新增</button>
+      <button id="draft-clear">清空</button>
+      <span class="muted">提醒：勾選截止前多久寄 Email（可複選），信裡有「已完成」按鈕</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>待辦清單</h2>
+      <div class="row">
+        <select id="f-status">
+          <option value="pending">未完成</option>
+          <option value="done">已完成</option>
+          <option value="cancelled">已取消</option>
+          <option value="">全部</option>
+        </select>
+        <select id="f-member"><option value="">所有人</option></select>
+      </div>
+    </div>
+    <table id="task-table">
+      <thead><tr><th>#</th><th>負責人</th><th>參加人員</th><th>事項</th><th>截止</th><th>提醒</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="task-pager" class="row pager" hidden></div>
+    <p id="task-empty" class="muted" hidden>沒有待辦 🎉</p>
+  </section>
+
+  <section class="card">
+    <h2>成員</h2>
+    <div class="row">
+      <input id="member-name" placeholder="名字">
+      <input id="member-email" type="email" placeholder="Email（提醒寄到這裡）">
+      <button id="member-add">新增成員</button>
+    </div>
+    <table id="member-table">
+      <thead><tr><th>名字</th><th>Email</th><th>狀態</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="member-pager" class="row pager" hidden></div>
+  </section>
+</main>
+
+<dialog id="edit-dialog">
+  <h3>編輯待辦 #<span id="edit-id"></span></h3>
+  <div id="edit-body"></div>
+  <div class="row end">
+    <button id="edit-cancel">取消</button>
+    <button id="edit-save" class="primary">儲存</button>
+  </div>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

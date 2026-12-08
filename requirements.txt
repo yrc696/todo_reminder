@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+requests
+tzdata  # Windows 沒有內建時區資料；Linux 上裝了也無妨

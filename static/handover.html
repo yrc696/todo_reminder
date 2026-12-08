@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>離職交接</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>離職交接：<span id="member-name"></span></h1>
+  <a href="/static/index.html" class="small">← 回待辦管理</a>
+</header>
+
+<main>
+  <!-- 列出這個人所有未完成待辦，每件各選一位承辦人；全部選好後停用他 -->
+  <section class="card">
+    <div class="section-head">
+      <h2>未完成的待辦（<span id="count">0</span> 件）</h2>
+      <label class="row">全部設成 <select id="set-all"></select></label>
+    </div>
+    <table id="handover-table">
+      <thead><tr><th>#</th><th>事項</th><th>截止</th><th>提醒</th><th>承辦人</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="empty" class="muted" hidden>他沒有未完成的待辦了，可以直接停用。</p>
+    <div class="row end">
+      <span id="status" class="muted"></span>
+      <button id="save-only">只轉移，不停用</button>
+      <button id="save-deactivate" class="primary">轉移並停用</button>
+    </div>
+    <p class="muted small">轉給新的承辦人時會寄「交辦給你」的信通知他，提醒設定也跟著轉過去。</p>
+  </section>
+</main>
+
+<script src="/static/handover.js"></script>
+</body>
+</html>
